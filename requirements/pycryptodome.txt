@@ -4,5 +4,5 @@
 #
 #    pip-compile --output-file=requirements/pycryptodome.txt --strip-extras requirements/pycryptodome.in
 #
-pycryptodome==4.3.0
+pycryptodome==4.6.0
     # via -r requirements/pycryptodome.in
