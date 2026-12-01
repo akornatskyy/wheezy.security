@@ -38,7 +38,7 @@ def timestamp():
     return int(time()) - EPOCH
 
 
-class Ticket(object):
+class Ticket:
     """Protects sensitive information (e.g. user id).
 
     Default policy applies verification and encryption.
@@ -47,7 +47,7 @@ class Ticket(object):
     it attempts to use AES cypher.
     """
 
-    __slots__ = ("cypher", "max_age", "hmac", "digest_size", "block_size")
+    __slots__ = ("block_size", "cypher", "digest_size", "hmac", "max_age")
 
     def __init__(
         self, max_age=900, salt="", digestmod=None, cypher=aes128, options=None

@@ -5,7 +5,7 @@ from wheezy.security.errors import SecurityError
 from wheezy.security.principal import Principal
 
 
-class MyService(object):
+class MyService:
     principal = None
 
     @authorized

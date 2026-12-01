@@ -54,7 +54,7 @@ try:  # noqa pragma: nocover
     except ImportError:  # pragma: nocover
         from Crypto.Cipher import AES
 
-    class AESIVCipher(object):  # pragma: nocover
+    class AESIVCipher:  # pragma: nocover
         """AES cipher that uses random IV for each encrypt operation
         and prepend it to cipher text; decrypt splits input value into
         IV and cipher text.
@@ -78,7 +78,7 @@ try:  # noqa pragma: nocover
     def aes(key, key_size=32):  # pragma: nocover
         assert len(key) >= key_size
         if len(key) < key_size + 16:  # pragma: nocover
-            warn("AES%d: key and iv overlap." % (key_size * 8))
+            warn(f"AES{key_size * 8}: key and iv overlap.", stacklevel=2)
         key = key[-key_size:]
         iv = key[:16]
         return lambda: AES.new(key, AES.MODE_CBC, iv)
@@ -94,8 +94,7 @@ except ImportError:  # pragma: nocover
 
         backend = default_backend()
 
-        class AESCipher(object):  # pragma: nocover
-
+        class AESCipher:  # pragma: nocover
             block_size = 16
 
             def __init__(self, key, iv):
@@ -110,7 +109,7 @@ except ImportError:  # pragma: nocover
                 d = self.c.decryptor()
                 return d.update(v) + d.finalize()
 
-        class AESIVCipher(object):  # pragma: nocover
+        class AESIVCipher:  # pragma: nocover
             """AES cipher that uses random IV for each encrypt operation
             and prepend it to cipher text; decrypt splits input value into
             IV and cipher text.
@@ -133,7 +132,7 @@ except ImportError:  # pragma: nocover
         def aes(key, key_size=32):  # pragma: nocover
             assert len(key) >= key_size
             if len(key) < key_size + 16:  # pragma: nocover
-                warn("AES%d: key and iv overlap." % (key_size * 8))
+                warn(f"AES{key_size * 8}: key and iv overlap.", stacklevel=2)
             key = key[-key_size:]
             iv = key[:16]
             return lambda: AESCipher(key, iv)
@@ -170,25 +169,25 @@ if aes:
 
 
 __all__ = (
+    "AESCipher",
+    "AESIVCipher",
+    "aes",
+    "aes128",
+    "aes128iv",
+    "aes192",
+    "aes192iv",
+    "aes256",
+    "aes256iv",
+    "block_size",
+    "decrypt",
+    "digest_size",
+    "encrypt",
     "md5",
+    "ripemd160",
     "sha1",
     "sha224",
     "sha256",
     "sha384",
     "sha512",
-    "digest_size",
-    "ripemd160",
     "whirlpool",
-    "block_size",
-    "encrypt",
-    "decrypt",
-    "aes",
-    "aes128",
-    "aes192",
-    "aes256",
-    "aes128iv",
-    "aes192iv",
-    "aes256iv",
-    "AESCipher",
-    "AESIVCipher",
 )

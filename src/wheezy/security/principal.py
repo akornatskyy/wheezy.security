@@ -1,4 +1,4 @@
-class Principal(object):
+class Principal:
     """Container of user specific security information"""
 
     def __init__(self, id="", roles=(), alias="", extra=""):
